@@ -24,15 +24,39 @@ public class StudenteServiceImpl implements StudenteService {
         studente2.setCorso("Spring boot");
         studenti.add(studente2);
 
-        Studente studente3 = new Studente();
 
-        studente3.setId(3);
-        studente3.setNome("Gio");
-        studente3.setCorso("Spring boot");
-        studenti.add(studente3);
     }
     @Override
     public List<Studente> getAll() {
         return studenti;
+    }
+
+    @Override
+    public String create(Studente studente) {
+
+        String msg = "";
+        boolean StudenteTrovato = false;
+        if (studente != null) {
+
+            for (Studente studenteLista : studenti) {
+                if (studente.getId() == studenteLista.getId()) {
+                    msg = "Impossibile registrare 2 studenti con lo stesso Id";
+                    StudenteTrovato = true;
+                    break;
+                }
+            }
+
+
+            if (studente.getNome() != null && studente.getCorso() != null && studente.getId() > 0) {
+                studenti.add(studente);
+                msg = "Studente registrato con successo";
+            }
+
+
+
+        } else {
+            msg = "impossibile registrare studente";
+        }
+        return msg;
     }
 }

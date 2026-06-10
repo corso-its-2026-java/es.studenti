@@ -3,9 +3,7 @@ package com.its.studenti.controller;
 import com.its.studenti.entity.Studente;
 import com.its.studenti.service.StudenteService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,4 +19,9 @@ public class StudenteController {
     public List<Studente> getAll() {
      return studenteService.getAll();
     }
+    @PostMapping ("/salva-studente")
+    public String create(@RequestBody Studente studente) {
+        return studenteService.create(studente);
+    }
+
 }
